@@ -1,7 +1,4 @@
 
-/* =====================================
-   JOBTRACK - COMPLETE CSS
-===================================== */
 
 :root {
     --bg: #0b1020;
@@ -47,10 +44,6 @@ button {
 [hidden] {
     display: none !important;
 }
-
-/* =====================================
-   MAIN LAYOUT
-===================================== */
 
 .app-container {
     min-height: 100vh;
@@ -167,9 +160,7 @@ button {
     font-size: 10px;
 }
 
-/* =====================================
-   MAIN CONTENT
-===================================== */
+
 
 .main-content {
     padding: 40px clamp(20px, 4vw, 55px);
@@ -207,9 +198,6 @@ button {
     font-size: 13px;
 }
 
-/* =====================================
-   BUTTONS
-===================================== */
 
 .primary-button {
     background: linear-gradient(135deg, #a78bfa, #8055e8);
@@ -250,9 +238,7 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* =====================================
-   INTELLIGENCE CARD
-===================================== */
+
 
 .intelligence-card {
     margin-top: 34px;
@@ -305,9 +291,7 @@ a:focus-visible {
     font-weight: 800;
 }
 
-/* =====================================
-   STATISTICS
-===================================== */
+
 
 .stats-grid,
 .insight-grid {
@@ -346,9 +330,7 @@ a:focus-visible {
     color: var(--muted);
 }
 
-/* =====================================
-   APPLICATIONS AND ANALYTICS
-===================================== */
+
 
 .applications-section,
 .analytics-section {
@@ -368,9 +350,7 @@ a:focus-visible {
     margin: 4px 0;
 }
 
-/* =====================================
-   SEARCH AND FILTERS
-===================================== */
+
 
 .toolbar {
     display: grid;
@@ -394,9 +374,7 @@ a:focus-visible {
     color: #78849b;
 }
 
-/* =====================================
-   TABLE
-===================================== */
+
 
 .table-wrapper {
     overflow-x: auto;
@@ -477,9 +455,6 @@ tbody tr:hover {
     color: var(--red);
 }
 
-/* =====================================
-   ACTION BUTTONS
-===================================== */
 
 .action-buttons {
     display: flex;
@@ -517,9 +492,7 @@ tbody tr:hover {
     color: white;
 }
 
-/* =====================================
-   APPLICATION MODAL
-===================================== */
+
 
 .modal-overlay {
     position: fixed;
@@ -576,9 +549,7 @@ tbody tr:hover {
     background: #394766;
 }
 
-/* =====================================
-   FORM
-===================================== */
+
 
 .form-group {
     display: flex;
@@ -657,9 +628,6 @@ footer {
     text-align: center;
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
 
 @media (max-width: 1050px) {
     .app-container {

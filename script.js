@@ -1,10 +1,6 @@
 
 "use strict";
 
-/* =========================================
-   JOBTRACK - COMPLETE JAVASCRIPT
-========================================= */
-
 const STORAGE_KEY = "jobtrack_applications";
 
 const STATUSES = [
@@ -30,11 +26,6 @@ const statusInput = $("status");
 const notesInput = $("notes");
 
 const table = $("applicationsTable");
-
-
-// =========================================
-// DATE UTILITIES
-// =========================================
 
 function today() {
     const date = new Date();
@@ -82,10 +73,6 @@ function daysBetween(first, second) {
 }
 
 
-// =========================================
-// NOTIFICATIONS
-// =========================================
-
 function notify(message, error = false) {
     let toast = $("toast");
 
@@ -112,11 +99,6 @@ function notify(message, error = false) {
         toast.remove();
     }, 3000);
 }
-
-
-// =========================================
-// STORAGE
-// =========================================
 
 function loadApplications() {
     try {
@@ -170,10 +152,6 @@ function saveApplications() {
 }
 
 
-// =========================================
-// MODAL
-// =========================================
-
 function openModal(application = null) {
     form.reset();
 
@@ -225,10 +203,6 @@ document.addEventListener("keydown", event => {
 });
 
 
-// =========================================
-// VALIDATION
-// =========================================
-
 function validate(data) {
     if (!data.company) return "Company name is required.";
     if (!data.position) return "Job position is required.";
@@ -259,11 +233,6 @@ function validate(data) {
 
     return null;
 }
-
-
-// =========================================
-// ADD AND EDIT
-// =========================================
 
 form.addEventListener("submit", event => {
     event.preventDefault();
@@ -328,9 +297,6 @@ form.addEventListener("submit", event => {
 });
 
 
-// =========================================
-// EDIT APPLICATION
-// =========================================
 
 function editApplication(id) {
     const application = applications.find(
@@ -346,9 +312,6 @@ function editApplication(id) {
 }
 
 
-// =========================================
-// DELETE APPLICATION
-// =========================================
 
 function deleteApplication(id) {
     const application = applications.find(
@@ -381,10 +344,6 @@ function deleteApplication(id) {
     notify("Application deleted successfully.");
 }
 
-
-// =========================================
-// APPLICATION TABLE
-// =========================================
 
 function renderApplications() {
     const query = $("searchInput").value.trim().toLowerCase();
@@ -486,10 +445,6 @@ function renderApplications() {
 }
 
 
-// =========================================
-// DASHBOARD STATISTICS
-// =========================================
-
 function renderStatistics() {
     const total = applications.length;
 
@@ -535,18 +490,12 @@ function renderStatistics() {
 }
 
 
-// =========================================
-// SEARCH AND FILTER
-// =========================================
+
 
 $("searchInput").addEventListener("input", renderApplications);
 $("filterStatus").addEventListener("change", renderApplications);
 $("sortOrder").addEventListener("change", renderApplications);
 
-
-// =========================================
-// CSV EXPORT
-// =========================================
 
 function csvValue(value) {
     let text = String(value ?? "");
@@ -607,9 +556,6 @@ function exportCSV() {
 $("exportBtn").addEventListener("click", exportCSV);
 
 
-// =========================================
-// NAVIGATION
-// =========================================
 
 document.querySelectorAll(".nav-link").forEach(link => {
     link.addEventListener("click", () => {
@@ -621,10 +567,6 @@ document.querySelectorAll(".nav-link").forEach(link => {
     });
 });
 
-
-// =========================================
-// INITIALIZATION
-// =========================================
 
 function renderDashboard() {
     renderApplications();
