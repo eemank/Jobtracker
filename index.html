@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JobTrack - Personal job search intelligence platform">
+    <title>JobTrack | Job Search Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">J</div>
+            <h2>JobTrack</h2>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active">▦ Overview</a>
+            <a href="#applications" class="nav-link">▤ Applications</a>
+            <a href="#analytics" class="nav-link">◷ Intelligence</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="menu-label">PERSONAL</p>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div><strong>Job Seeker</strong><small>Personal Workspace</small></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">WORKSPACE / OVERVIEW</p>
+                <h1>Dashboard</h1>
+                <p class="subtitle">Your job search, intelligently organized.</p>
+            </div>
+            <button class="primary-button" id="addJobBtn">+ Add Application</button>
+        </header>
+
+        <section class="intelligence-card">
+            <div>
+                <span class="eyebrow">JOB HUNT INTELLIGENCE</span>
+                <h2>Your next opportunity starts here.</h2>
+                <p>Track opportunities, monitor progress and make smarter career decisions.</p>
+            </div>
+            <div class="score-circle">
+                <strong id="healthScore">--</strong>
+                <span>HEALTH SCORE</span>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total Applications</p>
+                <h2 id="totalApplications">0</h2>
+                <span>All opportunities</span>
+            </div>
+            <div class="stat-card">
+                <p>Interviews</p>
+                <h2 id="totalInterviews">0</h2>
+                <span>Interview stage</span>
+            </div>
+            <div class="stat-card">
+                <p>Offers</p>
+                <h2 id="totalOffers">0</h2>
+                <span>Potential opportunities</span>
+            </div>
+            <div class="stat-card">
+                <p>Response Rate</p>
+                <h2 id="responseRate">0%</h2>
+                <span>Applications with responses</span>
+            </div>
+        </section>
+
+        <section class="applications-section" id="applications">
+            <div class="section-heading">
+                <div>
+                    <h2>My Applications</h2>
+                    <p id="applicationCount">0 applications tracked</p>
+                </div>
+                <button class="text-button" id="exportBtn">Export CSV ↓</button>
+            </div>
+
+            <div class="toolbar">
+                <input id="searchInput" type="search" placeholder="Search company or position...">
+                <select id="filterStatus">
+                    <option value="All">All statuses</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Screening">Screening</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+                <select id="sortOrder">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="company">Company A–Z</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>COMPANY</th>
+                            <th>POSITION</th>
+                            <th>DATE APPLIED</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="analytics-section" id="analytics">
+            <div class="section-heading">
+                <div>
+                    <h2>Search Intelligence</h2>
+                    <p>Understand your application progress.</p>
+                </div>
+            </div>
+            <div class="insight-grid">
+                <div class="stat-card">
+                    <p>Needs follow-up</p>
+                    <h2 id="followUpCount">0</h2>
+                    <span>Applied more than 7 days ago</span>
+                </div>
+                <div class="stat-card">
+                    <p>Active opportunities</p>
+                    <h2 id="activeCount">0</h2>
+                    <span>Not rejected or offered</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>JobTrack · Your job search, made smarter.</footer>
+    </main>
+</div>
+
+<!-- APPLICATION MODAL -->
+<div class="modal-overlay" id="applicationModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Application</h2>
+                <p>Keep track of your next opportunity.</p>
+            </div>
+            <button type="button" class="close-button" id="closeModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="applicationForm">
+            <div class="form-group">
+                <label for="company">Company Name *</label>
+                <input id="company" type="text" maxlength="80" placeholder="e.g. Google" required>
+            </div>
+
+            <div class="form-group">
+                <label for="position">Job Position *</label>
+                <input id="position" type="text" maxlength="100" placeholder="e.g. Frontend Developer" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dateApplied">Date Applied *</label>
+                    <input id="dateApplied" type="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option>Applied</option>
+                        <option>Screening</option>
+                        <option>Interview</option>
+                        <option>Offer</option>
+                        <option>Rejected</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" maxlength="500" rows="3" placeholder="Useful details..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-button">Save Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
