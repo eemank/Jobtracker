@@ -203,9 +203,15 @@ document.addEventListener("keydown", event => {
 });
 
 
+
 function validate(data) {
-    if (!data.company) return "Company name is required.";
-    if (!data.position) return "Job position is required.";
+    if (!data.company.trim()) {
+        return "Company name is required.";
+    }
+
+    if (!data.position.trim()) {
+        return "Job position is required.";
+    }
 
     if (data.company.length > 80) {
         return "Company name is too long.";
@@ -233,6 +239,7 @@ function validate(data) {
 
     return null;
 }
+
 
 form.addEventListener("submit", event => {
     event.preventDefault();
